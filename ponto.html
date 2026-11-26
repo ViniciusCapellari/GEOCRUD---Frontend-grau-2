@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Detalhes do Ponto Turístico - Guia Passo Fundo</title>
+	<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+	<header class="navbar">
+		<div class="container navbar-conteudo">
+			<a href="index.html" class="navbar-marca">Guia Passo Fundo</a>
+			<nav aria-label="Navegação principal">
+				<ul class="navbar-links">
+					<li><a href="index.html">Pontos Turísticos</a></li>
+					<li><a href="formulario.html">Novo Ponto</a></li>
+				</ul>
+			</nav>
+		</div>
+	</header>
+
+	<main class="container">
+		<section class="cabecalho-pagina">
+			<div>
+				<h1>Detalhes do Ponto Turístico</h1>
+				<p class="subtitulo">Dados completos e localização geográfica do ponto.</p>
+			</div>
+			<a href="index.html" class="btn btn-secundario">Voltar para Lista</a>
+		</section>
+
+		<section class="cartao cartao-estreito">
+			<div id="area-mensagem" aria-live="polite"></div>
+
+			<article id="conteudo-detalhe" hidden>
+				<div class="detalhe-grupo">
+					<span class="detalhe-rotulo">UUID do Registro</span>
+					<p id="detalhe-id" class="detalhe-valor codigo-id"></p>
+				</div>
+
+				<div class="detalhe-grupo">
+					<span class="detalhe-rotulo">Nome</span>
+					<h2 id="detalhe-nome" class="detalhe-titulo"></h2>
+				</div>
+
+				<div class="detalhe-grupo">
+					<span class="detalhe-rotulo">Descrição</span>
+					<p id="detalhe-descricao" class="detalhe-valor"></p>
+				</div>
+
+				<div class="linha-dupla">
+					<div class="detalhe-grupo">
+						<span class="detalhe-rotulo">Latitude</span>
+						<p id="detalhe-latitude" class="detalhe-valor coordenada"></p>
+					</div>
+
+					<div class="detalhe-grupo">
+						<span class="detalhe-rotulo">Longitude</span>
+						<p id="detalhe-longitude" class="detalhe-valor coordenada"></p>
+					</div>
+				</div>
+
+				<div class="detalhe-grupo">
+					<span class="detalhe-rotulo">Localização no Mapa</span>
+					<div class="mapa-container">
+						<iframe
+							id="mapa-ponto"
+							title="Mapa da localização do ponto turístico"
+							loading="lazy"
+						></iframe>
+					</div>
+					<a
+						id="link-mapa-externo"
+						href="#"
+						target="_blank"
+						rel="noopener noreferrer"
+						class="link-externo"
+					>
+						Abrir coordenadas no OpenStreetMap
+					</a>
+				</div>
+
+				<div class="acoes-formulario">
+					<a id="btn-editar-detalhe" href="#" class="btn btn-primario">Editar Ponto</a>
+					<button type="button" id="btn-excluir-detalhe" class="btn btn-perigo">Excluir Ponto</button>
+				</div>
+			</article>
+		</section>
+	</main>
+
+	<script src="js/api.js"></script>
+	<script src="js/componentes.js"></script>
+	<script src="js/detalhe.js"></script>
+</body>
+</html>

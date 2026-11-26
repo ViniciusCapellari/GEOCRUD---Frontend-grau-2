@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Pontos Turísticos de Passo Fundo - Guia Geográfico</title>
+	<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+	<header class="navbar">
+		<div class="container navbar-conteudo">
+			<a href="index.html" class="navbar-marca">Guia Passo Fundo</a>
+			<nav aria-label="Navegação principal">
+				<ul class="navbar-links">
+					<li><a href="index.html" class="ativo">Pontos Turísticos</a></li>
+					<li><a href="formulario.html">Novo Ponto</a></li>
+				</ul>
+			</nav>
+		</div>
+	</header>
+
+	<main class="container">
+		<section class="cabecalho-pagina">
+			<div>
+				<h1>Pontos Turísticos de Passo Fundo</h1>
+				<p class="subtitulo">Catálogo geográfico integrado à GeoPoint API.</p>
+			</div>
+			<a href="formulario.html" class="btn btn-primario">+ Cadastrar Ponto</a>
+		</section>
+
+		<section class="cartao">
+			<div class="campo-busca">
+				<label for="input-filtro">Filtrar pontos turísticos</label>
+				<input
+					type="text"
+					id="input-filtro"
+					placeholder="Busque por nome ou descrição (ex: Praça, Parque, Museu)..."
+					autocomplete="off"
+				>
+			</div>
+
+			<div id="area-mensagem" aria-live="polite"></div>
+
+			<div class="tabela-responsiva">
+				<table id="tabela-pontos" hidden>
+					<thead>
+						<tr>
+							<th>Nome</th>
+							<th>Descrição</th>
+							<th>Latitude</th>
+							<th>Longitude</th>
+							<th class="coluna-acoes">Ações</th>
+						</tr>
+					</thead>
+					<tbody id="corpo-tabela-pontos"></tbody>
+				</table>
+			</div>
+		</section>
+	</main>
+
+	<script src="js/api.js"></script>
+	<script src="js/componentes.js"></script>
+	<script src="js/lista.js"></script>
+</body>
+</html>
